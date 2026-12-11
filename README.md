@@ -2,6 +2,8 @@
 
 A playable corporate satire set inside a fictional late-1990s office computer. Open the unread email, choose a reply, and work through a week that remembers what you promised.
 
+**[Play Reply All, 1998](https://per-my-last-email.onrender.com)**
+
 The approved game is included as **`public/index.html`**. It is a standalone HTML file with its JavaScript, styles, pixel icons and fonts embedded. It needs no application server, account, package installation or external assets.
 
 ## Play locally
@@ -34,7 +36,9 @@ python3 build.py --check
 
 ## Render deployment
 
-This repository is prepared for a Render **Static Site** connected to the GitHub repository below.
+This repository deploys to a Render **Static Site** at [per-my-last-email.onrender.com](https://per-my-last-email.onrender.com).
+
+[Open the Render service dashboard](https://dashboard.render.com/static/srv-dcdok1tbedkc739u9s30).
 
 | Setting | Value |
 | --- | --- |
@@ -46,7 +50,7 @@ This repository is prepared for a Render **Static Site** connected to the GitHub
 | Automatic deployment | Deploy changes pushed to `main` |
 | Environment variables | None required |
 
-Commit source changes with the rebuilt `public/index.html`. Render runs the build again before publishing. No backend service, database or runtime package installation is required. The live site URL is assigned when the static site is created.
+Commit source changes with the rebuilt `public/index.html`. Render runs the build again before publishing. No backend service, database or runtime package installation is required. Automatic deployment is enabled for commits to `main`.
 
 ## What is included
 
