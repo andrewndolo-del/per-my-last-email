@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.woff -text
+*.woff2 -text

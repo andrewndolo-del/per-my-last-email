@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#007f80">
+  <meta name="description" content="Per My Last Email: Reply All, 1998. A fictional office computer, seven industries and a workweek that remembers what you promised. A standalone corporate satire game.">
+  <title>Per My Last Email — Reply All, 1998</title>
+  <style>/*__FONTS__*/
+/*__STYLES__*/</style>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to game</a>
+  <div class="app-shell">
+    <header class="os-menubar" aria-label="Computer menu">
+      <button class="os-brand" type="button" data-action="home" aria-label="Per My Last Email desktop"><span data-icon="computer" data-icon-size="25" aria-hidden="true"></span><span>Per My Last Email</span></button>
+      <nav class="os-menus" aria-label="Application menus">
+        <button id="btn-menu-file" class="os-menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><u>F</u>ile</button>
+        <button id="btn-menu-view" class="os-menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><u>V</u>iew</button>
+        <button id="btn-menu-help" class="os-menu-button" type="button" aria-haspopup="menu" aria-expanded="false"><u>H</u>elp</button>
+      </nav>
+      <span class="os-menu-note">Company issued. Regrettably.</span>
+    </header>
+    <main id="desktop" class="desktop" aria-label="CORP/OS desktop">
+      <div class="desktop-banner">
+        <div class="edition-badge">REPLY ALL, 1998<span>PERSONAL COMPUTER. CORPORATE PROBLEMS.</span></div>
+        <div class="desktop-clock"><span id="calendar-day">MON</span><strong id="calendar-time">08:57</strong><span>YOUR TIME IS OUR TIME.</span></div>
+      </div>
+      <div class="desktop-workspace">
+        <aside class="desktop-icons" aria-label="Desktop folders">
+          <div class="desktop-shortcuts">
+            <button type="button" class="desktop-shortcut" data-action="home"><span data-icon="inbox" data-icon-size="40" aria-hidden="true"></span><span>Inbox</span></button>
+            <button type="button" class="desktop-shortcut" data-action="sent"><span data-icon="sent" data-icon-size="40" aria-hidden="true"></span><span>Sent</span></button>
+          </div>
+          <div class="department-divider">DEPARTMENTS</div>
+          <nav id="app-nav" aria-label="Industry tracks"></nav>
+        </aside>
+        <section id="app-window" class="app-window" aria-label="Per My Last Email application">
+          <div class="window-titlebar">
+            <div class="window-caption"><span data-icon="envelope" data-icon-size="21" aria-hidden="true"></span><span id="top-context">Inbox — Agency</span></div>
+            <div class="window-controls">
+              <button id="btn-window-minimize" class="window-control" type="button" aria-label="Minimise window" title="Minimise"><span class="minimise-glyph" aria-hidden="true"></span></button>
+              <button id="btn-window-maximize" class="window-control" type="button" aria-label="Maximise window" aria-pressed="false" title="Maximise"><span class="maximise-glyph" aria-hidden="true"></span></button>
+              <button id="btn-window-close" class="window-control close-control" type="button" aria-label="Close window and keep progress" title="Close; your progress is saved"><span aria-hidden="true">×</span></button>
+            </div>
+          </div>
+          <div class="window-toolbar">
+            <button id="btn-home" class="toolbar-button" type="button"><span data-icon="inbox" data-icon-size="18" aria-hidden="true"></span><span>Inbox</span></button>
+            <button class="toolbar-button" type="button" data-action="sent"><span data-icon="sent" data-icon-size="18" aria-hidden="true"></span><span>Sent</span></button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button id="btn-sound" class="toolbar-button" type="button" aria-pressed="false">Sound off</button>
+            <button id="btn-settings" class="toolbar-button settings-toolbar" type="button"><span data-icon="settings" data-icon-size="18" aria-hidden="true"></span><span>Settings</span></button>
+          </div>
+          <div id="app" class="window-content" tabindex="-1" role="region" aria-label="Game workspace"></div>
+          <footer class="window-statusbar"><span id="top-progress">0 of 42 cleared</span><span id="window-status">Ready. Subject to approval.</span><span class="window-grip" aria-hidden="true">▧</span></footer>
+        </section>
+        <aside class="desktop-utilities" aria-label="Desktop notes">
+          <section class="utility-window system-note" id="desktop-notice">
+            <div class="utility-titlebar"><span data-icon="warning" data-icon-size="16" aria-hidden="true"></span><span>System notice</span></div>
+            <div class="utility-content"><span class="notice-icon" data-icon="warning" data-icon-size="40" aria-hidden="true"></span><p>This deadline was created without consulting you.</p></div>
+            <button class="btn" type="button" data-action="dismiss-notice">Noted</button>
+          </section>
+          <section class="utility-window sync-window">
+            <div class="utility-titlebar inactive-title"><span>SYN-C / Office Assistant</span></div>
+            <div class="utility-content"><span data-icon="assistant" data-icon-size="42" aria-hidden="true"></span><p>I have indexed your concerns.<br>They remain concerns.</p></div>
+            <button class="btn" type="button" data-action="assistant">Ask SYN-C…</button>
+          </section>
+          <div class="desktop-license"><span>CORP/OS 98</span><span>Licensed to: Human Resources</span><span>User enjoyment is incidental.</span></div>
+        </aside>
+      </div>
+      <div id="desktop-idle" class="desktop-idle" hidden><span data-icon="computer" data-icon-size="56" aria-hidden="true"></span><p>The computer is still here.<br>So is the work.</p><button class="btn" type="button" data-action="restore-window">Return to your inbox</button></div>
+    </main>
+    <footer class="os-taskbar" aria-label="Taskbar">
+      <button id="btn-start" class="taskbar-start" type="button" aria-haspopup="menu" aria-expanded="false"><span data-icon="computer" data-icon-size="24" aria-hidden="true"></span><strong>Start</strong></button>
+      <span class="taskbar-divider" aria-hidden="true"></span>
+      <button id="task-inbox" class="task-button active" type="button"><span data-icon="inbox" data-icon-size="20" aria-hidden="true"></span><span>Inbox</span></button>
+      <button id="task-records" class="task-button records-task" type="button"><span data-icon="personnel" data-icon-size="20" aria-hidden="true"></span><span>Personnel</span></button>
+      <div class="taskbar-spacer"></div>
+      <button id="task-sync" class="task-sync" type="button" title="Ask SYN-C"><span data-icon="assistant" data-icon-size="20" aria-hidden="true"></span><span>SYN-C available</span></button>
+      <time id="task-clock" class="task-clock">08:57</time>
+    </footer>
+  </div>
+  <div id="desktop-menus"></div>
+  <div id="dialog-root"></div>
+  <div id="live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><div class="noscript-card">This game requires JavaScript. Open the HTML in a browser with JavaScript enabled.</div></noscript>
+  <script>
+/*__DATA__*/
+/*__STORY__*/
+/*__ICONS__*/
+/*__ENGINE__*/
+  </script>
+</body>
+</html>
