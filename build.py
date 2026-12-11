@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the standalone Reply All, 1998 game using only bundled inputs.
+"""Build the standalone arcade and office investigation using bundled inputs.
 
 Run from any working directory with Python 3.8 or later. No package install,
 network access, credentials, or machine-specific paths are required.
@@ -18,6 +18,7 @@ SOURCE = ROOT / "src"
 FONTS = ROOT / "assets" / "fonts"
 LICENSES = ROOT / "licenses"
 OUTPUT = ROOT / "public" / "index.html"
+INVESTIGATION_OUTPUT = ROOT / "public" / "investigation" / "index.html"
 
 
 def read_text(path):
@@ -73,29 +74,61 @@ def build_html():
     return html.encode("utf-8")
 
 
+
+def build_investigation_html():
+    """Assemble the separate authored investigation with the same local fonts."""
+    source = SOURCE / "investigation"
+    # The approved arcade assembler remains the single font/license formatter.
+    arcade = build_html().decode("utf-8")
+    fonts = "\n".join(re.findall(r"@font-face\{[^}]+\}", arcade))
+    license_match = re.search(r"<!-- Embedded font licenses\n.*?-->", arcade, re.S)
+    replacements = {
+        "/*__FONTS__*/": fonts,
+        "/*__STYLES__*/": read_text(source / "styles.css"),
+        "/*__ICONS__*/": read_text(SOURCE / "icons.js"),
+        "/*__ART__*/": read_text(source / "art.js"),
+        "/*__DATA__*/": read_text(source / "data.js"),
+        "/*__ENGINE__*/": read_text(source / "engine.js"),
+    }
+    html = read_text(source / "shell.html")
+    for marker, content in replacements.items():
+        if marker not in html:
+            raise ValueError("Missing investigation build marker: " + marker)
+        html = html.replace(marker, content)
+    if license_match:
+        html = html.replace("</head>", license_match.group() + "\n</head>")
+    if re.search(r"/\*__[A-Z]+__\*/", html):
+        raise ValueError("Unresolved investigation source marker")
+    if re.search(r'<(?:script|link|img)[^>]+(?:src|href)=["\']https?://', html):
+        raise ValueError("The investigation contains a remote runtime dependency")
+    return html.encode("utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check", action="store_true",
-        help="Verify that public/index.html matches the bundled source without writing it.",
+        help="Verify that both generated HTML files match their sources without writing them.",
     )
     args = parser.parse_args()
     try:
-        content = build_html()
-        if args.check:
-            if not OUTPUT.exists() or OUTPUT.read_bytes() != content:
-                print("public/index.html differs from the source. Run python3 build.py.", file=sys.stderr)
-                return 1
-            action = "Verified"
-        else:
-            OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-            OUTPUT.write_bytes(content)
-            action = "Built"
+        outputs = [(OUTPUT, build_html()), (INVESTIGATION_OUTPUT, build_investigation_html())]
+        for path, content in outputs:
+            relative = path.relative_to(ROOT).as_posix()
+            if args.check:
+                if not path.exists() or path.read_bytes() != content:
+                    print(relative + " differs from the source. Run python3 build.py.", file=sys.stderr)
+                    return 1
+                action = "Verified"
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+                action = "Built"
+            print(f"{action} {relative} ({len(content):,} bytes)")
+            print("SHA-256: " + hashlib.sha256(content).hexdigest())
     except (OSError, ValueError) as error:
         print("Build failed: " + str(error), file=sys.stderr)
         return 1
-    print(f"{action} public/index.html ({len(content):,} bytes)")
-    print("SHA-256: " + hashlib.sha256(content).hexdigest())
     return 0
 
 
